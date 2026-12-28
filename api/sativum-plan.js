@@ -38,9 +38,8 @@
  * ambas rutas responden igual, la de arriba es la pública/canónica)
  *
  * Reutiliza tal cual ensamblarPayloadAlgo()/calcularNAgua() de src/api/sativum-algo.js
- * (mismas validaciones "sin rescate silencioso" ya verificadas en producción) y
- * replica el parche N-leñosos (TREES) de ese mismo fichero — no se puede reutilizar
- * su calcularNPK() porque hace fetch('/api/sativum-algo') relativo, pensado para
+ * (mismas validaciones "sin rescate silencioso" ya verificadas en producción).
+ * No se puede reutilizar su calcularNPK() porque hace fetch('/api/sativum-algo') relativo, pensado para
  * ejecutarse en el navegador, no desde otra función serverless.
  */
 
@@ -118,24 +117,6 @@ async function llamarSativumAlgo(payload) {
     throw err
   }
 
-  return data
-}
-
-// Mismo parche que src/api/sativum-algo.js::calcularNPK — ver ese fichero
-// para el razonamiento completo (caso Olivo, verificación con 3 leñosos
-// reales, nota de mantenimiento sobre el catálogo dinámico). Duplicado
-// aquí porque ese calcularNPK() hace un fetch relativo pensado para el
-// navegador. Si ITACyL corrige la API pública, retirar de los dos sitios.
-function aplicarParcheTrees(data, payload) {
-  const efic = payload.n_equation_parameter?.efic
-  if (!data?.recommendations || typeof efic !== 'number') return data
-  data.recommendations = data.recommendations.map((rec, i) => {
-    const features = payload.rotation[i]?.crop_features
-    const esLenoso = features?.plant_species_group === 'TREES'
-    const sinDatoResiduo = !features?.res_n // 0, null o undefined → true
-    if (!esLenoso || !sinDatoResiduo || typeof rec?.n !== 'number') return rec
-    return { ...rec, n: rec.n * (efic / 100) }
-  })
   return data
 }
 
@@ -316,7 +297,6 @@ async function calcularItem(item) {
     return { status: 'BLOCKED', warnings: [...warnings, { code: e.code || 'SATIVUM_ERROR', message: e.message }] }
   }
 
-  data = aplicarParcheTrees(data, payload)
   const rec = data?.recommendations?.at(-1)
   if (!rec) {
     return { status: 'BLOCKED', warnings: [...warnings, { code: 'SATIVUM_NO_RECOMMENDATION', message: 'Sativum no devolvió ninguna recomendación para este item.' }] }
