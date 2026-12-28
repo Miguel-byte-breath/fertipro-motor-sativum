@@ -110,7 +110,7 @@ export async function importarPlanDesdeExcel(file) {
 
   // ── Hoja 1: Plan de Abonado ─────────────────────────────────────────────
   const ws1 = wb.Sheets['Plan de Abonado']
-  if (!ws1) throw new Error('Hoja "Plan de Abonado" no encontrada. ¿Es un plan exportado por FertiPRO?')
+  if (!ws1) throw new Error('Hoja "Plan de Abonado" no encontrada. ¿Es un plan exportado por esta aplicación?')
 
   // Leer filas como arrays [Campo, Valor, Unidad]
   const planRows = XLSX.utils.sheet_to_json(ws1, { header: 1, defval: null })

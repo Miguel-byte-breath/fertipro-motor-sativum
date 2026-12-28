@@ -115,7 +115,7 @@ export async function exportarRecintosSigpacExcel(parcelas, baseName = 'fertipro
   const notas = [
     { 'Campo': 'Fichero generado',  'Valor': baseName + '.xlsx' },
     { 'Campo': 'Fecha',             'Valor': new Date().toISOString() },
-    { 'Campo': 'Origen geometría',  'Valor': 'FertiPRO — definida por el usuario' },
+    { 'Campo': 'Origen geometría',  'Valor': 'Definida por el usuario' },
     { 'Campo': 'Fuente recintos',   'Valor': 'SIGPAC (FEGA) · OGC API · CC BY 4.0' },
     { 'Campo': 'CRS',               'Valor': 'EPSG:4326 (WGS84)' },
     { 'Campo': 'Cálculo intersección', 'Valor': 'Cliente — @turf/intersect v7' },
@@ -518,7 +518,7 @@ export async function construirWorkbookPlanAbonado({
 
   // ── Hoja 3: Notas ───────────────────────────────────────────────────────
   const notas = [
-    { 'Campo': 'Aplicación',         'Valor': 'FertiPRO' },
+    { 'Campo': 'Aplicación',         'Valor': 'Calculadora de nutrientes' },
     { 'Campo': 'Motor de cálculo',   'Valor': 'FertiliCalc (Villalobos et al. 2020) vía API Sativum (ITACyL)' },
     { 'Campo': 'Fuente suelo',       'Valor': '©Junta de Castilla y León (IGCYL-NC) · suelos.itacyl.es' },
     { 'Campo': 'Fuente recintos',    'Valor': 'SIGPAC (FEGA) · OGC API · CC BY 4.0' },

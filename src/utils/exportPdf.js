@@ -51,8 +51,6 @@ const C_RIEGO   = [225, 245, 254]  // fondo fila riego
 const C_WARN_BG = [255, 249, 196]  // fondo aviso
 const C_WARN_BD = [255, 213,  79]  // borde aviso
 
-// Logo FertiPRO — PNG 120×120 incrustado (generado desde public/fertipro.png)
-const FERTIPRO_LOGO_B64 = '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'
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -155,22 +153,6 @@ export async function exportarPlanAbonadoPdf({
 }) {
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
 
-  // ── Logo FertiPRO (intenta cargar favicon.png) ────────────────────────────
-  let logoDataUrl = null
-  try {
-    const res = await fetch('/fertipro.png')
-    if (res.ok) {
-      const blob = await res.blob()
-      logoDataUrl = await new Promise(resolve => {
-        const reader = new FileReader()
-        reader.onload = () => resolve(reader.result)
-        reader.readAsDataURL(blob)
-      })
-    }
-  } catch {
-    // Sin logo — se muestra solo texto
-  }
-
   // ── Fecha formateada ──────────────────────────────────────────────────────
   const fechaFmt = fecha
     ? new Date(fecha + 'T00:00:00').toLocaleDateString('es-ES', {
@@ -206,18 +188,10 @@ export async function exportarPlanAbonadoPdf({
   let y = MT  // cursor Y
 
   // ── 1. CABECERA ───────────────────────────────────────────────────────────
-  if (logoDataUrl) {
-    doc.addImage(logoDataUrl, 'PNG', ML, y, 12, 12)
-    doc.setFontSize(16)
-    doc.setFont('helvetica', 'bold')
-    doc.setTextColor(...C_TITLE)
-    doc.text('FertiPRO', ML + 15, y + 8)
-  } else {
-    doc.setFontSize(18)
-    doc.setFont('helvetica', 'bold')
-    doc.setTextColor(...C_TITLE)
-    doc.text('FertiPRO', ML, y + 8)
-  }
+  doc.setFontSize(18)
+  doc.setFont('helvetica', 'bold')
+  doc.setTextColor(...C_TITLE)
+  doc.text('Calculadora de nutrientes', ML, y + 8)
 
   // Subtítulo derecha
   doc.setFontSize(8)
@@ -908,7 +882,7 @@ export async function exportarPlanAbonadoPdf({
     doc.text(`Página ${i}/${totalPages}`, PW / 2, footerY + 5, { align: 'center' })
 
     // FertiPRO (izquierda)
-    doc.text('FertiPRO', ML, footerY + 5)
+    doc.text('Calculadora de nutrientes', ML, footerY + 5)
 
     // Fecha generación (derecha)
     doc.text(
@@ -956,17 +930,14 @@ export function exportarPlanRiegoPdf({ cultivo, fechaIni, fechaFin, planRiego })
   doc.setFillColor(...C_TITLE)
   doc.rect(0, 0, PW, 18, 'F')
 
-  // Logo FertiPRO (imagen PNG incrustada)
-  doc.addImage(FERTIPRO_LOGO_B64, 'PNG', ML, 2, 14, 14)
-
   // Título
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(11)
   doc.setTextColor(255, 255, 255)
-  doc.text('FertiPRO', ML + 16, 9)
+  doc.text('Calculadora de nutrientes', ML, 9)
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(9)
-  doc.text('PLAN DE RIEGO SEMANAL', ML + 16, 15)
+  doc.text('PLAN DE RIEGO SEMANAL', ML, 15)
 
   // Atribución derecha
   doc.setFontSize(7)
@@ -1138,7 +1109,7 @@ export function exportarPlanRiegoPdf({ cultivo, fechaIni, fechaFin, planRiego })
     doc.setFont('helvetica', 'normal')
     doc.setTextColor(...C_MUTED)
     doc.text(`Pagina ${i}/${totalPages}`, PW / 2, footerY + 5, { align: 'center' })
-    doc.text('FertiPRO', ML, footerY + 5)
+    doc.text('Calculadora de nutrientes', ML, footerY + 5)
     doc.text(`Generado: ${new Date().toLocaleDateString('es-ES')}`, PW - MR, footerY + 5, { align: 'right' })
   }
 

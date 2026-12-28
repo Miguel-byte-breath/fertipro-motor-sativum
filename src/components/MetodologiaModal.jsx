@@ -15,7 +15,7 @@ export default function MetodologiaModal({ open, onClose }) {
         {/* ── Motor de cálculo ─────────────────────────────────────────── */}
         <h3 style={S.h3}>Motor de cálculo</h3>
         <p style={S.p}>
-          FertiPRO calcula el balance NPK mediante el{' '}
+          Esta aplicación calcula el balance NPK mediante el{' '}
           <strong>Servicio de balance de nutrientes de Sativum</strong> (ITACyL),
           consumido a través del{' '}
           <a href="https://portal.api.itacyl.es/portal/apis/" target="_blank" rel="noreferrer" style={S.a}>Portal del desarrollador del ITACyL</a>.
@@ -41,7 +41,7 @@ export default function MetodologiaModal({ open, onClose }) {
           </li>
           <li style={S.li}>
             <strong>SATIVUM</strong> (ITACyL) — despliegue operativo surgido del piloto FaST;
-            expone FertiliCalc como API REST pública para agricultores y asesores. FertiPRO se
+            expone FertiliCalc como API REST pública para agricultores y asesores. Esta aplicación se
             conecta directamente a estas APIs.
           </li>
           <li style={S.li}>
