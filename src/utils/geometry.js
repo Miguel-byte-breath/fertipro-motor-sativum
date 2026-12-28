@@ -238,7 +238,7 @@ export async function exportarSHP(features, filename = 'fertipro_parcelas') {
   zip.file(`${filename}.shx`, shxBuf)
   zip.file(`${filename}.prj`, prj)
   zip.file('README.txt', [
-    'Shapefile generado por la calculadora de nutrientes',
+    'Shapefile generado por FertiPRO',
     `Fecha: ${new Date().toLocaleDateString('es-ES')}`,
     'CRS: EPSG:4326 (WGS 84)',
     '',

@@ -109,7 +109,7 @@ function EmptyState() {
           <span style={S.optionIcon}>🧩</span>
           <div>
             <div style={S.optionTitle}>Construir desde recintos SIGPAC</div>
-            <div style={S.optionDesc}>Selecciona uno o varios recintos y la aplicación los une</div>
+            <div style={S.optionDesc}>Selecciona uno o varios recintos y FertiPRO los une</div>
           </div>
         </li>
       </ul>

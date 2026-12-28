@@ -3,7 +3,7 @@
   "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Cálculo de necesidades de nutrientes para cultivos agrícolas",
+  "description": "FertiPRO — Cálculo de necesidades de nutrientes para cultivos agrícolas",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

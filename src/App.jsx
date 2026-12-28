@@ -1130,8 +1130,9 @@ export default function App() {
     <div style={S.app}>
       <header style={S.header}>
         <div style={S.brand}>
+          <img src="/fertipro.png" alt="FertiPRO" style={S.logoImg} />
           <div>
-            <div style={S.brandTitle}>Calculadora de nutrientes <span style={S.brandItacyl}>(API Sativum · ITACyL)</span></div>
+            <div style={S.brandTitle}>FertiPRO Add-on Sativum <span style={S.brandItacyl}>(ITACyL)</span></div>
             <div style={S.brandSub}>Planificación de nutrientes · Unidad de producción | Hoja de cultivo | Recinto</div>
             <div style={S.nombrePlanRow}>
               📋
@@ -1622,6 +1623,7 @@ const S = {
     boxShadow: '0 2px 6px rgba(0,0,0,0.2)',
   },
   brand:       { display: 'flex', alignItems: 'center', gap: 10 },
+  logoImg:     { height: 36, width: 'auto', display: 'block' },
   brandTitle:  { fontWeight: 700, fontSize: 15, letterSpacing: 0.3 },
   brandItacyl: { fontWeight: 400, fontSize: 13, opacity: 0.7 },
   brandSub:    { fontSize: 10, opacity: 0.70 },
